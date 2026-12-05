@@ -214,6 +214,62 @@
   }
 }
 
+@media (max-width: 768px) {
+  .parent-pillars-grid {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .parent-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .parent-card h3,
+  .parent-colearn-box h3,
+  .parent-faq-box h3 {
+    font-size: 18px;
+  }
+
+  .parent-card p,
+  .colearn-steps,
+  .faq-answer {
+    font-size: 15px;
+  }
+
+  .parent-bottom-grid {
+    gap: 12px;
+  }
+
+  .parent-colearn-box,
+  .parent-faq-box {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .colearn-steps,
+  .faq-list,
+  .parent-cta-row {
+    gap: 10px;
+  }
+
+  .colearn-steps li {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .faq-trigger {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14.5px;
+    gap: 10px;
+  }
+
+  .faq-answer {
+    padding: 0 14px 14px;
+  }
+}
+
 @media (max-width: 560px) {
   .parent-pillars-grid {
     grid-template-columns: 1fr;

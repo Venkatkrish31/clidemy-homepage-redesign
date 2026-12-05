@@ -306,6 +306,72 @@
   }
 }
 
+@media (max-width: 768px) {
+  .world-tabs {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .world-tab {
+    min-height: 44px;
+    padding: 10px 16px;
+    gap: 8px;
+  }
+
+  .world-tab-title {
+    font-size: 14px;
+  }
+
+  .world-stage {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .diorama-frame {
+    margin-bottom: 12px;
+  }
+
+  .world-info h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .world-info p {
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+
+  .world-action-row {
+    gap: 10px;
+  }
+
+  .world-episodes-col {
+    padding: 14px;
+  }
+
+  .episodes-header {
+    margin-bottom: 10px;
+  }
+
+  .episodes-header h4 {
+    font-size: 18px;
+  }
+
+  .episodes-list {
+    gap: 10px;
+  }
+
+  .episode-row {
+    min-height: 44px;
+    padding: 10px 16px;
+    gap: 10px;
+  }
+
+  .ep-title {
+    font-size: 14px;
+  }
+}
+
 @media (max-width: 520px) {
   .episode-row {
     grid-template-columns: auto 1fr auto;

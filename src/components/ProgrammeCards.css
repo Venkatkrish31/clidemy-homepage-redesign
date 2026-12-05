@@ -266,6 +266,51 @@
   }
 }
 
+@media (max-width: 768px) {
+  .programme-filters {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .filter-pill {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .programme-grid {
+    gap: 12px;
+  }
+
+  .programme-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .programme-top-row {
+    gap: 12px;
+  }
+
+  .programme-card h3 {
+    font-size: 18px;
+  }
+
+  .programme-summary {
+    font-size: 15px;
+  }
+
+  .discover-toggle {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .discover-list {
+    padding: 12px 14px 12px 28px;
+    font-size: 15px;
+  }
+}
+
 @media (max-width: 480px) {
   .programme-top-row {
     flex-direction: column;

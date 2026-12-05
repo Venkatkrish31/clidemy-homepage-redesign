@@ -462,3 +462,78 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 768px) {
+  .video-spotlight {
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .spotlight-card,
+  .quiz-card {
+    padding: 14px;
+  }
+
+  .spotlight-copy h3,
+  .quiz-card h3,
+  .shorts-header-row h3,
+  .short-body h4 {
+    font-size: 18px;
+  }
+
+  .spotlight-copy p,
+  .shorts-header-row p {
+    font-size: 15px;
+  }
+
+  .quiz-card {
+    gap: 10px;
+  }
+
+  .quiz-read-btn,
+  .quiz-step-pill,
+  .quiz-next-btn,
+  .shorts-all-link {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .quiz-options {
+    gap: 10px;
+  }
+
+  .quiz-option {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14px;
+    gap: 10px;
+  }
+
+  .shorts-header-row {
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .shorts-controls {
+    gap: 10px;
+  }
+
+  .carousel-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 15px;
+  }
+
+  .shorts-strip {
+    gap: 12px;
+  }
+
+  .short-card {
+    flex: 0 0 220px;
+  }
+
+  .short-body {
+    padding: 14px;
+  }
+}

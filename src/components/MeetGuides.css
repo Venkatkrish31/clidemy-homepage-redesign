@@ -348,15 +348,81 @@
   }
 }
 
-@media (max-width: 560px) {
-  .crew-grid,
-  .guide-pillars-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 768px) {
+  .crew-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .crew-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: auto;
+    padding: 14px;
+    gap: 10px;
   }
 
   .crew-avatar {
-    width: 76px;
-    height: 76px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .crew-meta {
+    align-items: center;
+  }
+
+  .crew-meta h3 {
+    font-size: 18px;
+  }
+
+  .guides-layout {
+    gap: 12px;
+  }
+
+  .guide-portrait-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .guide-speech-box {
+    padding: 14px;
+  }
+
+  .speech-read-btn {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .speech-desc {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  .guide-pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pillar-card {
+    padding: 14px;
+    gap: 6px;
+  }
+
+  .pillar-card h3 {
+    font-size: 18px;
+  }
+
+  .pillar-card p {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .pillar-tap-hint {
+    margin-top: 2px;
+    padding-top: 2px;
   }
 }
 

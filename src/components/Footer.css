@@ -217,14 +217,48 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .site-footer {
-    padding: 46px 0 28px;
+    padding: 36px 0 24px;
   }
 
   .footer-grid {
+    gap: 12px;
+    padding-bottom: 24px;
+  }
+
+  .footer-heading {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .footer-mission {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .footer-col a,
+  .footer-col button {
+    min-height: 44px;
+    padding: 10px 0;
+    font-size: 14.5px;
+  }
+
+  .footer-col .social-pill {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14.5px;
+  }
+
+  .footer-bottom {
+    padding-top: 16px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
   }
 
   .footer-bottom {

@@ -80,6 +80,7 @@ export default function PlayZone() {
   return (
     <section
       id="play"
+      className="playzone-section"
       aria-label="PlayZone Eco Hero Sorting Game"
       style={{
         padding: "36px 18px 56px",
@@ -88,7 +89,7 @@ export default function PlayZone() {
       }}
     >
       <div
-        className="container"
+        className="container playzone-card"
         style={{
           maxWidth: "980px",
           padding: "46px 24px",
@@ -122,23 +123,47 @@ export default function PlayZone() {
           .eco-bin { transition: transform .2s, box-shadow .2s; }
           .eco-bin:hover:not(:disabled) { transform: translateY(-5px) scale(1.03); }
           .eco-bin:focus-visible { outline: 4px solid #18352c; outline-offset: 4px; }
+          @media (max-width: 768px) {
+            .playzone-section { padding: 36px 16px !important; }
+            .playzone-card { padding: 14px !important; border-radius: 24px !important; }
+            .playzone-emoji-hero { font-size: 32px !important; }
+            .playzone-title { font-size: 26px !important; margin: 6px 0 !important; }
+            .playzone-subtitle { font-size: 15px !important; margin: 6px 0 14px !important; }
+            .playzone-progress-box { padding: 14px !important; margin-bottom: 14px !important; font-size: 15px !important; }
+            .playzone-emoji-fox { font-size: 38px !important; }
+            .playzone-prompt { font-size: 15px !important; }
+            .playzone-item-card { padding: 14px !important; margin: 12px auto !important; border-radius: 20px !important; }
+            .eco-item { font-size: 56px !important; }
+            .playzone-item-title { font-size: 18px !important; margin: 8px 0 10px !important; }
+            .playzone-action-btn { min-height: 44px !important; padding: 10px 16px !important; font-size: 14px !important; }
+            .playzone-bins-title { font-size: 18px !important; }
+            .playzone-bins-row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; flex-wrap: nowrap !important; margin: 12px 0 !important; }
+            .playzone-bin-btn { min-width: 0 !important; width: 100% !important; min-height: 44px !important; padding: 10px 16px !important; font-size: 15px !important; border-radius: 20px !important; }
+            .playzone-bin-emoji { font-size: 28px !important; }
+            .playzone-status { padding: 14px !important; font-size: 15px !important; min-height: 44px !important; }
+            .playzone-complete-card { padding: 14px !important; }
+            .playzone-emoji-trophy { font-size: 56px !important; }
+            .playzone-complete-title { font-size: 26px !important; }
+            .playzone-complete-text { font-size: 15px !important; }
+          }
           @media (prefers-reduced-motion: reduce) {
             .eco-item, .eco-pop, .eco-wiggle { animation: none; }
             .eco-bin { transition: none; }
           }
         `}</style>
 
-        <div style={{ fontSize: "48px" }} aria-hidden="true">🌍🌱</div>
+        <div className="playzone-emoji-hero" style={{ fontSize: "48px" }} aria-hidden="true">🌍🌱</div>
 
-        <h2 style={{ fontSize: "clamp(28px,5vw,42px)", margin: "8px 0" }}>
+        <h2 className="playzone-title" style={{ fontSize: "clamp(28px,5vw,42px)", margin: "8px 0" }}>
           PlayZone: Eco Hero Adventure!
         </h2>
 
-        <p style={{ fontSize: "18px", margin: "8px 0 20px" }}>
+        <p className="playzone-subtitle" style={{ fontSize: "18px", margin: "8px 0 20px" }}>
           Sort each item into the right bin!
         </p>
 
         <div
+          className="playzone-progress-box"
           style={{
             maxWidth: "440px",
             margin: "0 auto 24px",
@@ -174,13 +199,13 @@ export default function PlayZone() {
 
         {!completed ? (
           <>
-            <div style={{ fontSize: "55px" }} aria-hidden="true">🦊</div>
-            <p style={{ fontSize: "19px", fontWeight: "bold" }}>
+            <div className="playzone-emoji-fox" style={{ fontSize: "55px" }} aria-hidden="true">🦊</div>
+            <p className="playzone-prompt" style={{ fontSize: "19px", fontWeight: "bold" }}>
               Hello, little hero! Can you help me?
             </p>
 
             <div
-              className="eco-pop"
+              className="eco-pop playzone-item-card"
               style={{
                 background: "white",
                 borderRadius: "28px",
@@ -194,11 +219,11 @@ export default function PlayZone() {
                 {item.icon}
               </div>
 
-              <h3 style={{ fontSize: "26px", margin: "10px 0 14px" }}>{item.name}</h3>
+              <h3 className="playzone-item-title" style={{ fontSize: "26px", margin: "10px 0 14px" }}>{item.name}</h3>
 
               <button
                 type="button"
-                className="eco-bin"
+                className="eco-bin playzone-action-btn"
                 style={{ ...buttonStyle, background: "#fef3c7" }}
                 onClick={() => speak(`${item.name}. Which bin should it go in?`)}
               >
@@ -206,30 +231,30 @@ export default function PlayZone() {
               </button>
             </div>
 
-            <h3 style={{ fontSize: "22px" }}>Choose the correct bin!</h3>
+            <h3 className="playzone-bins-title" style={{ fontSize: "22px" }}>Choose the correct bin!</h3>
 
-            <div style={{ display: "flex", justifyContent: "center", gap: "16px", flexWrap: "wrap", margin: "18px 0" }}>
+            <div className="playzone-bins-row" style={{ display: "flex", justifyContent: "center", gap: "16px", flexWrap: "wrap", margin: "18px 0" }}>
               <button
                 type="button"
-                className="eco-bin"
+                className="eco-bin playzone-bin-btn"
                 style={{ ...buttonStyle, background: "#86efac", minWidth: "160px", padding: "20px 24px", borderRadius: "26px" }}
                 onClick={() => chooseBin("wet")}
                 disabled={answered}
                 aria-label="Choose wet waste bin"
               >
-                <div style={{ fontSize: "42px" }} aria-hidden="true">🌱</div>
+                <div className="playzone-bin-emoji" style={{ fontSize: "42px" }} aria-hidden="true">🌱</div>
                 Wet Bin
               </button>
 
               <button
                 type="button"
-                className="eco-bin"
+                className="eco-bin playzone-bin-btn"
                 style={{ ...buttonStyle, background: "#7dd3fc", minWidth: "160px", padding: "20px 24px", borderRadius: "26px" }}
                 onClick={() => chooseBin("dry")}
                 disabled={answered}
                 aria-label="Choose dry waste bin"
               >
-                <div style={{ fontSize: "42px" }} aria-hidden="true">♻️</div>
+                <div className="playzone-bin-emoji" style={{ fontSize: "42px" }} aria-hidden="true">♻️</div>
                 Dry Bin
               </button>
             </div>
@@ -237,7 +262,7 @@ export default function PlayZone() {
             <div
               role="status"
               aria-live="polite"
-              className={celebrate ? "eco-wiggle" : undefined}
+              className={celebrate ? "eco-wiggle playzone-status" : "playzone-status"}
               style={{
                 fontSize: "19px",
                 fontWeight: "bold",
@@ -256,7 +281,7 @@ export default function PlayZone() {
             {answered && (
               <button
                 type="button"
-                className="eco-bin"
+                className="eco-bin playzone-action-btn"
                 style={{ ...buttonStyle, background: "#facc15", marginTop: "16px" }}
                 onClick={nextLevel}
               >
@@ -265,18 +290,18 @@ export default function PlayZone() {
             )}
           </>
         ) : (
-          <div className="eco-pop" style={{ padding: "25px" }}>
-            <div style={{ fontSize: "90px" }} aria-hidden="true">🏆🎉</div>
-            <h2 style={{ fontSize: "32px" }}>You are an Eco Hero!</h2>
-            <p style={{ fontSize: "22px", margin: "10px 0" }}>
+          <div className="eco-pop playzone-complete-card" style={{ padding: "25px" }}>
+            <div className="playzone-emoji-trophy" style={{ fontSize: "90px" }} aria-hidden="true">🏆🎉</div>
+            <h2 className="playzone-complete-title" style={{ fontSize: "32px" }}>You are an Eco Hero!</h2>
+            <p className="playzone-complete-text" style={{ fontSize: "22px", margin: "10px 0" }}>
               You earned {stars} out of {ITEMS.length} stars!
             </p>
-            <p style={{ fontSize: "19px", marginBottom: "18px" }}>
+            <p className="playzone-complete-text" style={{ fontSize: "19px", marginBottom: "18px" }}>
               Thank you for helping our planet! 🌍
             </p>
             <button
               type="button"
-              className="eco-bin"
+              className="eco-bin playzone-action-btn"
               style={{ ...buttonStyle, background: "#facc15" }}
               onClick={restartGame}
             >
