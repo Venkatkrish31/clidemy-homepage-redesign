@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MINIATURE_WORLDS } from '../data/clidemyData';
 import { speakText, stopSpeech } from '../utils/speech';
-import { SectionDecorations, WorldDioramaIllustration } from './Illustrations';
+import { SectionDecorations } from './Illustrations';
 import './MiniatureWorlds.css';
 
 const WORLD_ICONS = {
@@ -12,7 +12,6 @@ const WORLD_ICONS = {
 
 export default function MiniatureWorlds({ activeRealm, onSelectRealm, onPlayVideo }) {
   const [speechNotice, setSpeechNotice] = useState('');
-  const [failedVideos, setFailedVideos] = useState({});
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -39,22 +38,17 @@ export default function MiniatureWorlds({ activeRealm, onSelectRealm, onPlayVide
 
   useEffect(() => {
     const videoEl = videoRef.current;
-    if (!videoEl || prefersReducedMotion || failedVideos[world.id]) return undefined;
+    if (!videoEl || prefersReducedMotion) return undefined;
 
     videoEl.muted = true;
     videoEl.defaultMuted = true;
     videoEl.volume = 0;
-    videoEl.currentTime = 0;
 
     const playPromise = videoEl.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {});
     }
-
-    return () => {
-      videoEl.pause();
-    };
-  }, [world.id, prefersReducedMotion, failedVideos]);
+  }, [world.videoSrc, prefersReducedMotion]);
 
   const handleSelectRealm = (realmId) => {
     stopSpeech();
@@ -70,12 +64,6 @@ export default function MiniatureWorlds({ activeRealm, onSelectRealm, onPlayVide
     );
     if (ok) setSpeechNotice('');
   };
-
-  const handleVideoError = (worldId) => {
-    setFailedVideos((prev) => (prev[worldId] ? prev : { ...prev, [worldId]: true }));
-  };
-
-  const showFallback = prefersReducedMotion || Boolean(failedVideos[world.id]) || !world.videoSrc;
 
   return (
     <section id="worlds" className="section-pad worlds-section">
@@ -120,23 +108,20 @@ export default function MiniatureWorlds({ activeRealm, onSelectRealm, onPlayVide
           >
             <div className="world-diorama-col">
               <div className="diorama-frame anim-pop-in" key={world.id}>
-                {showFallback ? (
-                  <WorldDioramaIllustration worldId={world.id} />
-                ) : (
+                {world.videoSrc && (
                   <video
                     ref={videoRef}
-                    key={world.id}
+                    key={world.videoSrc}
                     src={world.videoSrc}
                     className="world-bg-video"
-                    autoPlay
+                    autoPlay={!prefersReducedMotion}
                     muted
                     loop
                     playsInline
                     disablePictureInPicture
                     controlsList="nodownload nofullscreen noremoteplayback"
-                    preload="metadata"
+                    preload="auto"
                     aria-hidden="true"
-                    onError={() => handleVideoError(world.id)}
                   />
                 )}
               </div>
