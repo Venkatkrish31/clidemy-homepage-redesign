@@ -1,0 +1,199 @@
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: clamp(540px, 78vh, 720px);
+  padding-block: 56px 72px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #102b22 0%, #1b4d3e 50%, #2d6a4f 100%);
+}
+
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-bg-video::-webkit-media-controls,
+.hero-bg-video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+.hero-reduced-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 80% 35%, rgba(253, 224, 71, 0.32) 0%, transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(52, 211, 153, 0.3) 0%, transparent 50%),
+    linear-gradient(135deg, #102b22 0%, #1e563f 55%, #2f7a58 100%);
+}
+
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 28, 22, 0.78) 0%,
+    rgba(10, 28, 22, 0.56) 46%,
+    rgba(10, 28, 22, 0.16) 100%
+  );
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content {
+  max-width: 610px;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid var(--amber-400);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--emerald-600);
+  margin-bottom: 18px;
+}
+
+.pill-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--emerald-500);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+}
+
+.hero-title {
+  font-size: clamp(2.25rem, 4.6vw, 3.55rem);
+  line-height: 1.08;
+  margin-bottom: 18px;
+  color: #ffffff;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+}
+
+.title-highlight {
+  color: #fde047;
+  display: inline;
+  background: linear-gradient(transparent 74%, rgba(250, 204, 21, 0.35) 74%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 4px;
+  border-radius: 6px;
+}
+
+.hero-subtitle {
+  font-size: 1.08rem;
+  color: #f0fdf4;
+  max-width: 550px;
+  margin-bottom: 26px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.hero-speech-notice {
+  font-size: 0.88rem;
+  color: #fef9c3;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.hero-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 520px;
+}
+
+.highlight-chip {
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.highlight-chip.accent-emerald {
+  background: rgba(220, 252, 231, 0.94);
+}
+.highlight-chip.accent-amber {
+  background: rgba(254, 243, 199, 0.94);
+}
+.highlight-chip.accent-sky {
+  background: rgba(224, 242, 254, 0.94);
+}
+.highlight-chip.accent-coral {
+  background: rgba(255, 228, 230, 0.94);
+}
+
+.highlight-chip strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink-primary);
+}
+
+.highlight-chip span {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .hero-section {
+    min-height: 520px;
+    padding-block: 44px 58px;
+  }
+
+  .hero-bg-video {
+    object-position: 72% center;
+  }
+
+  .hero-video-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 28, 22, 0.68) 0%,
+      rgba(10, 28, 22, 0.52) 60%,
+      rgba(10, 28, 22, 0.62) 100%
+    );
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-section {
+    padding-block: 36px 48px;
+  }
+
+  .hero-highlights {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-video {
+    display: none;
+  }
+}

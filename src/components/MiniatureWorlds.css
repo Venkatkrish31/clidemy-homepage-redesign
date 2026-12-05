@@ -1,0 +1,317 @@
+.worlds-section {
+  background: linear-gradient(180deg, #fff6df 0%, #effbf5 60%, #e0f4ff 100%);
+}
+
+.worlds-container {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow-sky {
+  background: var(--sky-100);
+  color: var(--sky-600);
+}
+
+.world-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.world-tab {
+  min-height: 54px;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  border: 2px solid #ffffff;
+  background: #ffffff;
+  box-shadow: 0 5px 0 rgba(18, 38, 32, 0.1), var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.world-tab:hover {
+  transform: translateY(-3px);
+}
+
+.world-tab-icon {
+  font-size: 1.25rem;
+}
+
+.world-tab-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.world-tab-meta {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-ivory);
+  color: var(--ink-secondary);
+}
+
+.world-tab.is-active.accent-emerald {
+  border-color: #15803d;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  box-shadow: 0 5px 0 #15803d, 0 12px 24px rgba(22, 163, 74, 0.25);
+}
+
+.world-tab.is-active.accent-amber {
+  border-color: #d97706;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  box-shadow: 0 5px 0 #d97706, 0 12px 24px rgba(245, 158, 11, 0.25);
+}
+
+.world-tab.is-active.accent-sky {
+  border-color: #0284c7;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  box-shadow: 0 5px 0 #0284c7, 0 12px 24px rgba(14, 165, 233, 0.25);
+}
+
+.world-tab.is-active .world-tab-title {
+  color: #ffffff;
+}
+
+.world-tab.is-active.accent-amber .world-tab-title {
+  color: var(--ink-primary);
+}
+
+.world-tab.is-active .world-tab-meta {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink-primary);
+}
+
+.world-stage {
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 3px solid #ffffff;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.world-stage.accent-emerald {
+  background: linear-gradient(145deg, #dcfce7 0%, #f0fdf4 60%, #ffffff 100%);
+}
+.world-stage.accent-amber {
+  background: linear-gradient(145deg, #fef3c7 0%, #fffbeb 60%, #ffffff 100%);
+}
+.world-stage.accent-sky {
+  background: linear-gradient(145deg, #e0f2fe 0%, #f0f9ff 60%, #ffffff 100%);
+}
+
+.diorama-frame {
+  position: relative;
+  aspect-ratio: 460 / 300;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  background: var(--bg-cloud);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 18px;
+}
+
+.world-bg-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.world-bg-video::-webkit-media-controls,
+.world-bg-video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+.world-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.world-realm-pill {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  border: 1.5px solid var(--border-soft);
+  color: var(--ink-primary);
+}
+
+.world-guides-tag {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.world-info h3 {
+  font-size: 1.85rem;
+  margin-bottom: 10px;
+}
+
+.world-info p {
+  color: var(--ink-secondary);
+  font-size: 0.96rem;
+  margin-bottom: 18px;
+}
+
+.world-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.world-episodes-col {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  border: 2px solid #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.episodes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.episodes-header h4 {
+  font-size: 1.24rem;
+}
+
+.episodes-header span {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--emerald-600);
+}
+
+.episodes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.episode-row {
+  width: 100%;
+  min-height: 54px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-soft);
+  background: var(--bg-ivory);
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.episode-row:hover {
+  transform: translateX(4px);
+  background: #ffffff;
+}
+
+.episode-row.accent-emerald:hover {
+  border-color: var(--emerald-500);
+}
+.episode-row.accent-amber:hover {
+  border-color: var(--amber-500);
+}
+.episode-row.accent-sky:hover {
+  border-color: var(--sky-500);
+}
+
+.ep-code {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--emerald-100);
+  color: var(--emerald-600);
+}
+
+.accent-amber .ep-code {
+  background: var(--amber-100);
+  color: var(--amber-600);
+}
+
+.accent-sky .ep-code {
+  background: var(--sky-100);
+  color: var(--sky-600);
+}
+
+.ep-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.ep-duration {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.ep-play {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--emerald-500);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  box-shadow: 0 3px 0 #15803d;
+}
+
+.accent-amber .ep-play {
+  background: var(--amber-500);
+  box-shadow: 0 3px 0 #b45309;
+}
+
+.accent-sky .ep-play {
+  background: var(--sky-500);
+  box-shadow: 0 3px 0 #0369a1;
+}
+
+@media (max-width: 960px) {
+  .world-stage {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .episode-row {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .ep-duration {
+    display: none;
+  }
+}

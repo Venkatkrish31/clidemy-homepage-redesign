@@ -1,0 +1,221 @@
+.parents-section {
+  background: linear-gradient(180deg, #ffe8ed 0%, #fff9e8 45%, #effbf5 100%);
+}
+
+.parents-container {
+  position: relative;
+  z-index: 2;
+}
+
+.parent-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+.parent-card {
+  border-radius: var(--radius-md);
+  padding: 22px;
+  border: 2.5px solid #ffffff;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.parent-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.parent-card.accent-emerald {
+  background: linear-gradient(160deg, #ffffff 0%, #dcfce7 100%);
+}
+.parent-card.accent-amber {
+  background: linear-gradient(160deg, #ffffff 0%, #fef3c7 100%);
+}
+.parent-card.accent-sky {
+  background: linear-gradient(160deg, #ffffff 0%, #e0f2fe 100%);
+}
+.parent-card.accent-coral {
+  background: linear-gradient(160deg, #ffffff 0%, #ffe4e6 100%);
+}
+
+.parent-icon-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+}
+
+.parent-card h3 {
+  font-size: 1.18rem;
+}
+
+.parent-card p {
+  font-size: 0.91rem;
+  color: var(--ink-secondary);
+}
+
+.parent-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.parent-colearn-box,
+.parent-faq-box {
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 2.5px solid #ffffff;
+  box-shadow: var(--shadow-md);
+}
+
+.parent-colearn-box {
+  background: linear-gradient(155deg, #dcfce7 0%, #e0f2fe 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.colearn-badge {
+  align-self: flex-start;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--emerald-600);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
+}
+
+.parent-colearn-box h3,
+.parent-faq-box h3 {
+  font-size: 1.5rem;
+}
+
+.colearn-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+}
+
+.colearn-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--emerald-500);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.parent-cta-row {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.parent-faq-box {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--bg-ivory);
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.faq-item.is-open {
+  border-color: var(--emerald-500);
+  background: #f0fdf4;
+}
+
+.faq-trigger {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border: none;
+  background: transparent;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+}
+
+.faq-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  color: var(--emerald-600);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-answer {
+  padding: 0 16px 15px;
+  font-size: 0.91rem;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 1024px) {
+  .parent-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 840px) {
+  .parent-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .parent-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}

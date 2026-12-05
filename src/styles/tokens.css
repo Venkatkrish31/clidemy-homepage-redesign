@@ -1,0 +1,63 @@
+:root {
+  /* Cheerful Pastel Surfaces */
+  --bg-ivory: #fffaf0;
+  --bg-cloud: #effbf5;
+  --bg-mint-soft: #dcfce7;
+  --bg-sun-soft: #fef6cc;
+  --bg-sky-soft: #e0f4ff;
+  --bg-peach-soft: #ffedd5;
+  --bg-coral-soft: #ffe8ed;
+  --bg-card: #ffffff;
+  --bg-footer: #112a22;
+
+  /* Ink */
+  --ink-primary: #122620;
+  --ink-secondary: #324b43;
+  --ink-muted: #526b62;
+  --ink-inverse: #f7fcf9;
+
+  /* Brand & Playful Accents */
+  --emerald-400: #4ade80;
+  --emerald-500: #16a34a;
+  --emerald-600: #15803d;
+  --emerald-100: #dcfce7;
+
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
+  --amber-600: #b45309;
+  --amber-100: #fef3c7;
+
+  --orange-400: #fb923c;
+  --orange-500: #f97316;
+  --orange-600: #ea580c;
+  --orange-100: #ffedd5;
+
+  --sky-400: #38bdf8;
+  --sky-500: #0ea5e9;
+  --sky-600: #0284c7;
+  --sky-100: #e0f2fe;
+
+  --coral-400: #fb7185;
+  --coral-500: #f43f5e;
+  --coral-600: #e11d48;
+  --coral-100: #ffe4e6;
+
+  /* Borders & Shadows */
+  --border-soft: rgba(18, 38, 32, 0.1);
+  --border-strong: rgba(18, 38, 32, 0.18);
+  --shadow-sm: 0 8px 20px rgba(18, 38, 32, 0.07);
+  --shadow-md: 0 16px 38px rgba(18, 38, 32, 0.1);
+  --shadow-lg: 0 24px 56px rgba(18, 38, 32, 0.14);
+
+  /* Typography */
+  --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Radii & Spacing */
+  --radius-sm: 14px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+  --container-max: 1200px;
+  --nav-height: 78px;
+}

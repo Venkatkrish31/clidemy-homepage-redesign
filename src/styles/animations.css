@@ -1,0 +1,194 @@
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2.5deg);
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-12px);
+  }
+  50% {
+    transform: translateX(18px);
+  }
+  100% {
+    transform: translateX(-12px);
+  }
+}
+
+@keyframes sunSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.92) rotate(0deg);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.1) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes swaySoft {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes evGlide {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(26px);
+  }
+}
+
+@keyframes turbineSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Scroll reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Shared animation helper classes */
+.anim-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.anim-float-gentle {
+  animation: floatGentle 4.6s ease-in-out infinite;
+}
+
+.anim-cloud {
+  animation: cloudDrift 14s ease-in-out infinite;
+}
+
+.anim-cloud-delay {
+  animation: cloudDrift 18s ease-in-out infinite reverse;
+}
+
+.anim-sun-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sunSpin 32s linear infinite;
+}
+
+.anim-turbine {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: turbineSpin 9s linear infinite;
+}
+
+.anim-pulse-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseGlow 3.6s ease-in-out infinite;
+}
+
+.anim-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 3.8s ease-in-out infinite;
+}
+
+.anim-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: swaySoft 4.2s ease-in-out infinite;
+}
+
+.anim-ev-glide {
+  animation: evGlide 5.2s ease-in-out infinite;
+}
+
+.anim-pop-in {
+  animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float-slow,
+  .anim-float-gentle,
+  .anim-cloud,
+  .anim-cloud-delay,
+  .anim-sun-spin,
+  .anim-turbine,
+  .anim-pulse-glow,
+  .anim-twinkle,
+  .anim-sway,
+  .anim-ev-glide,
+  .anim-pop-in {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
