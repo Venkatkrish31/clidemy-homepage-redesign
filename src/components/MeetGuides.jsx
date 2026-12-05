@@ -15,6 +15,7 @@ export default function MeetGuides() {
 
   const mediaSlotRef = useRef(null);
   const videoRef = useRef(null);
+  const answerPanelRef = useRef(null);
   const hasStartedRef = useRef(false);
   const videoCompletedRef = useRef(false);
 
@@ -113,6 +114,27 @@ export default function MeetGuides() {
   const handleSelectQuestion = (questionId) => {
     stopSpeech();
     setSelectedQuestionId(questionId);
+
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 768px)').matches &&
+      answerPanelRef.current
+    ) {
+      requestAnimationFrame(() => {
+        const panelEl = answerPanelRef.current;
+        if (!panelEl) return;
+        const navbarEl = document.querySelector('.navbar-wrap');
+        const navbarHeight = navbarEl ? navbarEl.getBoundingClientRect().height : 64;
+        const targetTop =
+          window.scrollY + panelEl.getBoundingClientRect().top - navbarHeight - 12;
+        window.scrollTo({
+          top: Math.max(0, targetTop),
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth',
+        });
+      });
+    }
   };
 
   const handleReadAloud = () => {
@@ -188,7 +210,7 @@ export default function MeetGuides() {
               />
             </div>
 
-            <div className="guide-speech-box" aria-live="polite">
+            <div ref={answerPanelRef} className="guide-speech-box" aria-live="polite">
               <div className="speech-header">
                 <span className={`speech-badge accent-${currentChar.accent}`}>
                   {currentChar.name} • {currentChar.role}
