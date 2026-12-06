@@ -52,6 +52,7 @@ export default function MiniatureWorlds({ activeRealm, onSelectRealm, onPlayVide
 
   const handleSelectRealm = (realmId) => {
     stopSpeech();
+    if (realmId === world.id) return;
     if (videoRef.current) {
       videoRef.current.pause();
     }
