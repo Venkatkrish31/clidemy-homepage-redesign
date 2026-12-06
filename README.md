@@ -1,16 +1,30 @@
-# React + Vite
+# CliDemy Homepage Redesign
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A fun, colourful and child-friendly homepage redesign for CliDemy, a climate-education platform for children aged 3–8. Built as an assignment for Energy Alternatives India.
 
-Currently, two official plugins are available:
+**Live:** https://clidemy-homepage-redesign.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Animated hero with Riya, the guide
+- Meet the Guides: Riya, Tom, Roger and Dr. Root
+- Three learning realms: Microbes Forest, Solar City, EV Street
+- Learning programme cards
+- Play Zone: "Sort the Waste" mini game
+- Video section with modal player
+- Parent section
+- Responsive for mobile and desktop
 
-## React Compiler
+## Tech Stack
+React, Vite, JavaScript, CSS. Deployed on Vercel.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run Locally
+npm install
+npm run dev
 
-## Expanding the Oxlint configuration
+## Build
+npm run build
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Note
+AI tools were used to assist with development and to create/edit some videos and character images.
+
+Built by Venkat Raj S
